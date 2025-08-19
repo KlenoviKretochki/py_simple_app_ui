@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "target": "ESNext",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "esnext",
+    "moduleResolution": "nodenext",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    // нужно править обработку ошибок
+    "useUnknownInCatchVariables": false,
+    "sourceMap": true,
+    "plugins": [
+      {
+        "transform": "ts-optchain/transform"
+      }
+    ],
+    "baseUrl": "app"
+  },
+  "include": ["app"]
+}
