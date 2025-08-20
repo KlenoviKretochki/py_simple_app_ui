@@ -11,7 +11,7 @@ module.exports = () => {
     const config = {
         context: path.join(__dirname),
         entry: {
-            main: path.join(__dirname, './app/index.tsx')
+            main: path.join(__dirname, './src/index.tsx')
         },
         output: {
             filename: isDev ? '[name].js' : '[name].[contenthash].js',
@@ -24,7 +24,7 @@ module.exports = () => {
 
         resolve: {
             extensions: [".ts", ".tsx", ".js", ".json", ".css"],
-            modules: [path.resolve(__dirname, 'app'), 'node_modules'],
+            modules: [path.resolve(__dirname, 'src'), 'node_modules'],
             fallback: {
                 // nodeJS fallback
                 "url": false,

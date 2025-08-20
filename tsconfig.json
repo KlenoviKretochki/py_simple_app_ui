@@ -23,7 +23,7 @@
         "transform": "ts-optchain/transform"
       }
     ],
-    "baseUrl": "app"
+    "baseUrl": "src"
   },
-  "include": ["app"]
+  "include": ["src"]
 }
