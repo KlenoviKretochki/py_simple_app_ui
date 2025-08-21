@@ -16,7 +16,7 @@ export enum EPriorityLevel {
 }
 
 export interface ITask {
-    id: number;
+    id?: number;
     priorityLevel?: EPriorityLevel;
     dateTime: string;
     title: string;

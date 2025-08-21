@@ -8,6 +8,7 @@ import { EPriorityLevel } from "components/Calendar/types";
 import { times } from "ramda";
 import { calendarStore } from "components/Calendar/CalendarStore";
 import formatDateToISO_UTC_string from "utils/formatDateToISO_UTC_string";
+import api from "api";
 
 interface IProps {
     onClose: () => void;
@@ -37,7 +38,7 @@ const AddTaskModal: FC<IProps> = ({ onClose, date }) => {
         }
     }, []);
 
-    const handleSaveClick = () => {
+    const handleSaveClick = async () => {
         if (!titleValue || !hourValue || !minuteValue) {
             alert("Заполните заголовок, часы, минуты");
             return;
@@ -45,13 +46,13 @@ const AddTaskModal: FC<IProps> = ({ onClose, date }) => {
         const dateTime = new Date(date);
         dateTime.setHours(parseInt(hourValue));
         dateTime.setMinutes(parseInt(minuteValue));
-        calendarStore.addTask({
-            id: Math.random(),
+        const task = await api.addTask({
             title: titleValue,
             description: descriptionValue,
             priorityLevel: priorityValue,
             dateTime: formatDateToISO_UTC_string(dateTime)!
         });
+        calendarStore.addTask(task);
         onClose();
     };
 

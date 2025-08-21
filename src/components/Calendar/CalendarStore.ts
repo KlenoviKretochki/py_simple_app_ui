@@ -1,10 +1,19 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, reaction, runInAction } from "mobx";
 import { eachDayOfInterval, isSameDay, isWeekend, lastDayOfMonth } from "date-fns";
 import { ISelectedMonthParams, ITask } from "components/Calendar/types";
+import api from "api";
 
 class CalendarStore {
   constructor () {
     makeAutoObservable(this);
+
+    reaction(
+      () => this.selectedMonthIndex,
+      () => {
+        this.fetchTasksByMonth();
+      },
+      { fireImmediately: true }
+    )
   }
 
   selectedMonthIndex = 0;
@@ -18,7 +27,7 @@ class CalendarStore {
     current.setDate(1);
 
     return {
-      weekday: current.getDay(),
+      weekday: current.getDay() || 7,
       dateList: eachDayOfInterval({
         start: current,
         end: lastDayOfMonth(current)
@@ -39,6 +48,15 @@ class CalendarStore {
   getTaskListByDate = (date: Date) => {
     return this.taskList.filter((task) => {
       return isSameDay(new Date(task.dateTime), date);
+    });
+  }
+
+  fetchTasksByMonth = async () => {
+    const date = new Date();
+    date.setMonth(this.selectedMonthIndex);
+    const data = await api.getTasksByMonth(date);
+    runInAction(() => {
+      this.taskList.push(...data);
     });
   }
 }

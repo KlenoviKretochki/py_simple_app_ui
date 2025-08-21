@@ -67,6 +67,7 @@ module.exports = () => {
             new CleanWebpackPlugin(),
             new webpack.EnvironmentPlugin([
                 'MODE',
+                "API_PATH"
             ]),
             isDev ? (
                 new HtmlWebpackPlugin({
@@ -91,8 +92,9 @@ module.exports = () => {
                     historyApiFallback: true,
                     proxy: [
                         {
-                            context: [process.env.API],
-                            target: process.env.API,
+                            context: [process.env.API_PATH],
+                            target: process.env.API_HOST,
+                            pathRewrite: {[process.env.API_PATH]: ''},
                             secure: false,
                             changeOrigin: true,
                             logLevel: 'debug',

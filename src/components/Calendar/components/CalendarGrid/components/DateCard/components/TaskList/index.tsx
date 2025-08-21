@@ -21,7 +21,7 @@ const TaskList: FC<IProps> = ({ date }) => {
           <StyledTaskList>
               {calendarStore.getTaskListByDate(date).map((item) => {
                   return (
-                    <StyledTask key={item.dateTime}>
+                    <StyledTask key={item.id}>
                         <StyledTaskTitle $priorityLevel={item.priorityLevel}>{item.title}</StyledTaskTitle>
                         <StyledTaskDescription>
                             {item.description}
